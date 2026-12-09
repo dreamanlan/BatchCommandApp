@@ -11,7 +11,7 @@ Ports:
     39527  runtime (Play mode / Development Build)
            HarmonyOS/Android devices need port forwarding first:
              hdc fport tcp:39527 tcp:39527
-    39528  editor (menu Tools/GM Socket/Start Editor Listener)
+    39528  editor (in Unity: run gm_mcp_connect, or launch with -gm_mcp)
 
 Usage:
     # 1. (device) set up port forwarding first
@@ -118,7 +118,7 @@ class Sender(object):
             if not quiet:
                 print(f"[ERROR] Connection refused: {self.host}:{self.port}")
                 print(f"        runtime: make sure the game is running and do: hdc fport tcp:{self.port} tcp:{self.port}")
-                print(f"        editor: menu Tools/GM Socket/Start Editor Listener (port 39528)")
+                print(f"        editor: run gm_mcp_connect in the editor GM window (port 39528)")
             return False
         except socket.timeout:
             if not quiet:

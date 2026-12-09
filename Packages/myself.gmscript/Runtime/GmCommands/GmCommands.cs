@@ -675,6 +675,14 @@ namespace GmCommands
             return BoxedValue.NullObject;
         }
     }
+    internal sealed class GmMcpConnectCommand : SimpleExpressionBase
+    {
+        protected override BoxedValue OnCalc(DslCalculator calculator, IList<BoxedValue> operands)
+        {
+            GmRootScript.StartSocketClient();
+            return BoxedValue.NullObject;
+        }
+    }
     internal sealed class StartServiceCommand : SimpleExpressionBase
     {
         protected override BoxedValue OnCalc(DslCalculator calculator, IList<BoxedValue> operands)

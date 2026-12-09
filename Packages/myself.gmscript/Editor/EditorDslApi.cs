@@ -2903,6 +2903,19 @@ namespace StoryScript.DslExpression
     }
 
 #endif
+	internal sealed class GmMcpConnectExp : SimpleExpressionBase
+    {
+
+        protected override BoxedValue OnCalc(DslCalculator calculator, IList<BoxedValue> operands)
+        {
+            GmCommands.GmSocketStartupGate.Enable();
+            EditorGmSocketClient.Start();
+            if (Application.isPlaying) {
+                GmRootScript.StartSocketClient();
+            }
+            return BoxedValue.NullObject;
+        }
+    }
     public sealed class EditorDslApi
     {
         public static void Register(DslCalculator calculator)
@@ -2912,6 +2925,7 @@ namespace StoryScript.DslExpression
             // package-side editor interpreter entry point; the project-side
             // OnRegisterApi callback below only adds project-specific APIs.
             GmJobDslApi.Register(calculator);
+            calculator.Register("gm_mcp_connect", "gm_mcp_connect() api, enable the GM MCP socket client: editor channel now, runtime channel too when playing", new ExpressionFactoryHelper<GmMcpConnectExp>());
             calculator.Register("get_object_by_id", "get_object_by_id(instance_id) api", new ExpressionFactoryHelper<GetObjectByIdExp>());
             calculator.Register("get_object_id", "get_object_id(obj) api", new ExpressionFactoryHelper<GetObjectIdExp>());
             calculator.Register("asset_path_2_guid", "asset_path_2_guid(asset_path) api", new ExpressionFactoryHelper<AssetPath2GUIDExp>());

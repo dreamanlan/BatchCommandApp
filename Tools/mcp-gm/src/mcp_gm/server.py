@@ -460,7 +460,7 @@ def _validate_launch_paths(editor_path: str, project_path: str) -> tuple[Path | 
 def _start_editor(app: Path, project: Path, force: bool, diag: int | None,
                   validation: bool, dry_run: bool, extra_env: dict[str, str] | None,
                   source: str) -> dict:
-    extra_args = ["useDynamicHeapAllocator =1", "isLowMemoryPlatform=0"]
+    extra_args = ["useDynamicHeapAllocator =1", "isLowMemoryPlatform=0", "-gm_mcp"]
     cmd = _launch_command(app, project, extra_args)
     log = _editor_log()
     startup_env: dict[str, str] = {}

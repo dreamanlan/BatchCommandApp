@@ -106,7 +106,7 @@ public sealed class GmRootScript : MonoBehaviour
         if (m_Inited) {
             ClientGmStorySystem.Instance.Init();
 #if UNITY_EDITOR || (UNITY_STANDALONE && DEVELOPMENT_BUILD)
-            if (s_SocketClient == null) InitSocketClient();
+			if (GmSocketStartupGate.Enabled && s_SocketClient == null) InitSocketClient();
 #endif
             return;
         }
@@ -121,12 +121,14 @@ public sealed class GmRootScript : MonoBehaviour
         m_StoryDocs = DslCalculatorHost.GetSharedApiRegistry().ApiDocs;
 
 #if UNITY_EDITOR
-        InitSocketClient();
+		if (GmSocketStartupGate.Enabled) InitSocketClient();
 #elif UNITY_STANDALONE
+
 #if DEVELOPMENT_BUILD
-        InitSocketClient();
+		if (GmSocketStartupGate.Enabled) InitSocketClient();
 #endif
 #elif UNITY_ANDROID
+
 #if DEVELOPMENT_BUILD
         InitAndroidReceiver();
 #endif
@@ -411,6 +413,19 @@ public sealed class GmRootScript : MonoBehaviour
             gmScp.InitSocketServer();
         }
     }
+    public static void StartSocketClient()
+    {
+        if (!GmSocketStartupGate.Enabled) {
+            GmSocketStartupGate.Enable();
+        }
+        var gmScp = GetGmRootScript();
+        if (null == gmScp) {
+            return;
+        }
+        gmScp.InitSocketClient();
+        LogSystem.Warn("GmSocketClient(runtime) enabled by gm command.");
+    }
+
     public static void SendCommand(string cmd)
     {
         lock (s_Lock) {

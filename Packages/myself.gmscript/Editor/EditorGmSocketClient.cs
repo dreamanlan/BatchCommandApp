@@ -3,6 +3,7 @@ using UnityEditor;
 using UnityEngine;
 using StoryScript;
 using StoryScript.DslExpression;
+using GmCommands;
 
 // GM client for edit mode: connects out to the MCP socket server, no listener in editor.
 // The editor channel and the runtime channel (Play mode) each keep their own connection;
@@ -10,8 +11,6 @@ using StoryScript.DslExpression;
 [InitializeOnLoad]
 internal static class EditorGmSocketClient
 {
-    private const string c_AutoStartKey = "UCRayTracing.GmSocket.EditorAutoStart";
-
     static EditorGmSocketClient()
     {
         // The editor connection serves editor DSL only. Runtime GM commands live on the
@@ -27,7 +26,7 @@ internal static class EditorGmSocketClient
 
     private static void OnEditorReady()
     {
-        if (EditorPrefs.GetBool(c_AutoStartKey, true)) {
+        if (GmSocketStartupGate.Enabled) {
             Start();
         }
     }
@@ -97,29 +96,6 @@ internal static class EditorGmSocketClient
     {
         if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
         GmCommandDispatcher.Pump();
-    }
-
-    [MenuItem("Tools/GM Socket/Start Editor Connection", false, 100)]
-    private static void MenuStart()
-    {
-        EditorPrefs.SetBool(c_AutoStartKey, true);
-        Start();
-    }
-    [MenuItem("Tools/GM Socket/Start Editor Connection", true)]
-    private static bool MenuStartValidate()
-    {
-        return null == s_Client;
-    }
-    [MenuItem("Tools/GM Socket/Stop Editor Connection", false, 101)]
-    private static void MenuStop()
-    {
-        EditorPrefs.SetBool(c_AutoStartKey, false);
-        Stop();
-    }
-    [MenuItem("Tools/GM Socket/Stop Editor Connection", true)]
-    private static bool MenuStopValidate()
-    {
-        return null != s_Client;
     }
 
     private static GmSocketClient s_Client;

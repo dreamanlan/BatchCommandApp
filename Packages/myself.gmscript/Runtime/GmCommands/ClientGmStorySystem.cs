@@ -31,6 +31,7 @@ namespace GmCommands
                 registry.Register("listen_clipboard", "listen_clipboard(interval) command", new ExpressionFactoryHelper<ListenClipboardCommand>());
                 registry.Register("listen_android", "listen_android() command", new ExpressionFactoryHelper<ListenAndroidCommand>());
 				registry.Register("listen_socket", "listen_socket(port) command", new ExpressionFactoryHelper<ListenSocketCommand>());
+                registry.Register("gm_mcp_connect", "gm_mcp_connect() command, enable the GM MCP socket client", new ExpressionFactoryHelper<GmMcpConnectCommand>());
                 registry.Register("start_service", "start_service(srv_class, extra_name, extra_val) command", new ExpressionFactoryHelper<StartServiceCommand>());
                 registry.Register("stop_service", "stop_service(srv_class) command", new ExpressionFactoryHelper<StopServiceCommand>());
                 registry.Register("shell", "shell(cmd) command", new ExpressionFactoryHelper<ShellCommand>());
