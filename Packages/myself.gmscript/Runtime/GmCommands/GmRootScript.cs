@@ -106,7 +106,7 @@ public sealed class GmRootScript : MonoBehaviour
         if (m_Inited) {
             ClientGmStorySystem.Instance.Init();
 #if UNITY_EDITOR || (UNITY_STANDALONE && DEVELOPMENT_BUILD)
-			if (GmSocketStartupGate.Enabled && s_SocketClient == null) InitSocketClient();
+            if (GmSocketStartupGate.Enabled && s_SocketClient == null) InitSocketClient();
 #endif
             return;
         }
@@ -121,14 +121,12 @@ public sealed class GmRootScript : MonoBehaviour
         m_StoryDocs = DslCalculatorHost.GetSharedApiRegistry().ApiDocs;
 
 #if UNITY_EDITOR
-		if (GmSocketStartupGate.Enabled) InitSocketClient();
+        if (GmSocketStartupGate.Enabled) InitSocketClient();
 #elif UNITY_STANDALONE
-
 #if DEVELOPMENT_BUILD
-		if (GmSocketStartupGate.Enabled) InitSocketClient();
+        if (GmSocketStartupGate.Enabled) InitSocketClient();
 #endif
 #elif UNITY_ANDROID
-
 #if DEVELOPMENT_BUILD
         InitAndroidReceiver();
 #endif

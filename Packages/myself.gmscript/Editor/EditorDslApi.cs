@@ -2903,9 +2903,8 @@ namespace StoryScript.DslExpression
     }
 
 #endif
-	internal sealed class GmMcpConnectExp : SimpleExpressionBase
+    internal sealed class GmMcpConnectExp : SimpleExpressionBase
     {
-
         protected override BoxedValue OnCalc(DslCalculator calculator, IList<BoxedValue> operands)
         {
             GmCommands.GmSocketStartupGate.Enable();
