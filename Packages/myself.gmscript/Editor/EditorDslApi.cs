@@ -2729,7 +2729,7 @@ namespace StoryScript.DslExpression
 
         public static string DefaultOutput(string label)
         {
-            var rel = label == "mac" ? "Build/Mac/UCRayTracing.app" : "Build/iOS";
+            var rel = label == "mac" ? "Build/Mac/Test.app" : "Build/iOS";
             return Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", rel));
         }
 
